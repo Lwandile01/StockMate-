@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StockMate</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- General Success Notification -->
+    <div id="notification" class="notification">
+      <span id="notificationMessage"></span>
+    </div>
+
+    <!-- Low Stock Alert -->
+    <div id="lowStockNotification" class="notification low-stock-alert">
+      <span id="lowStockMessage"></span>
+      <button id="closeNotificationBtn" type="button">&times;</button>
+    </div>
+    <header>
+      <button id="menuToggle" class="menu-toggle">☰</button>
+      <h1>StockMate</h1>
+      <p>Stock and Sales Management System</p>
+    </header>
+
+    <!-- Navigation Menu -->
+    <nav>
+      <div id="sidebarOverlay" class="sidebar-overlay"></div>
+      <ul id="navLinks">
+        <li class="sidebar-heading">
+          <span>StockMate</span>
+          <small>Inventory Management</small>
+        </li>
+        <li><a href="#dashboard">Dashboard</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#sales">Sales</a></li>
+        <li><a href="#stock">Stock Management</a></li>
+        <li><a href="#analytics">Analytics</a></li>
+        <li><a href="#profile">Profile</a></li>
+        <li><a href="#settings">Settings</a></li>
+      </ul>
+    </nav>
+    <!-- Welcome Section -->
+    <section class="welcome-section">
+      <h2>Welcome to StockMate 👋</h2>
+      <p>
+        Manage your inventory, track sales and monitor your business performance
+        in one place.
+      </p>
+    </section>
+
+    <!-- Main Content -->
+    <main>
+      <!-- Dashboard Section -->
+      <section id="dashboard">
+        <h2>Dashboard</h2>
+        <p>Welcome to your StockMate dashboard.</p>
+
+        <div>
+          <div class="dashboard-card products-card">
+            <span class="card-icon">📦</span>
+            <h3>Total Products</h3>
+            <p id="totalProducts">0</p>
+          </div>
+
+          <div class="dashboard-card sales-card">
+            <span class="card-icon">🛒</span>
+            <h3>Total Sales</h3>
+            <p id="totalSales">0</p>
+          </div>
+
+          <div class="dashboard-card low-stock-card">
+            <span class="card-icon">⚠️</span>
+            <h3>Low Stock Items</h3>
+            <p id="lowStockItems">0</p>
+          </div>
+
+          <div class="dashboard-card revenue-card">
+            <span class="card-icon">💰</span>
+            <h3>Total Revenue</h3>
+            <p id="totalRevenue">R0</p>
+          </div>
+        </div>
+        <!-- Sales Analytics -->
+        <div class="analytics-section" id="analytics">
+          <h2>Sales Analytics</h2>
+
+          <div class="analytics-cards">
+            <div class="analytics-card">
+              <h3>Total Units Sold</h3>
+              <p id="totalUnitsSold">0</p>
+            </div>
+
+            <div class="analytics-card">
+              <h3>Best-Selling Product</h3>
+              <p id="bestSellingProduct">No sales yet</p>
+            </div>
+          </div>
+          <!-- Sales Performance Chart -->
+          <div class="chart-container">
+            <h3>Revenue by Product</h3>
+            <p id="chartTotalRevenue">Total Revenue: R0.00</p>
+            <div id="salesChart"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Export Data -->
+      <section id="data-export">
+        <h2>Data Export</h2>
+        <p>Download your StockMate records for reporting and backup.</p>
+
+        <label for="exportType">Choose what to export:</label>
+
+        <select id="exportType">
+          <option value="" selected disabled>Select data to export</option>
+          <option value="sales">Sales History</option>
+          <option value="adjustments">Stock Adjustment History</option>
+          <option value="inventory">Product Inventory</option>
+        </select>
+        <small id="exportError" class="validation-error"></small>
+
+        <button id="exportBtn" type="button">Export Selected Data</button>
+      </section>
+      <!-- Export Confirmation Modal -->
+      <div id="exportConfirmModal" class="custom-modal">
+        <div class="modal-content">
+          <h2>Confirm Export</h2>
+
+          <p id="exportConfirmMessage">
+            Are you sure you want to export this data?
+          </p>
+
+          <div class="modal-buttons">
+            <button id="cancelExportBtn" type="button">Cancel</button>
+            <button id="confirmExportBtn" type="button">Confirm Export</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Products Section -->
+      <section id="products">
+        <h2>Products</h2>
+        <p>Manage your products here.</p>
+
+        <h3>Available Products</h3>
+        <!-- Product Search -->
+        <div class="product-search">
+          <input
+            type="text"
+            id="productSearch"
+            placeholder="Search products..."
+          />
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+
+            <tbody id="productList"></tbody>
+          </table>
+        </div>
+
+        <h3>Add New Product</h3>
+
+        <form id="productForm">
+          <label for="productName">Product Name:</label>
+          <input
+            type="text"
+            id="productName"
+            placeholder="Enter Product Name"
+            required
+          />
+
+          <label for="price">Price (R):</label>
+          <input
+            type="number"
+            id="price"
+            min="0.01"
+            step="0.01"
+            placeholder="Enter Product Price"
+            required
+          />
+
+          <label for="quantity">Quantity:</label>
+          <input
+            type="number"
+            id="quantity"
+            min="0"
+            step="1"
+            placeholder="Enter Product Quantity"
+            required
+          />
+
+          <button type="submit">Add Product</button>
+        </form>
+      </section>
+
+      <!-- Sales Section -->
+      <section id="sales">
+        <h2>Sales</h2>
+        <p>Record and manage your sales here.</p>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Transaction ID</th>
+                <th>Product</th>
+                <th>Quantity Sold</th>
+                <th>Unit Price</th>
+                <th>Total</th>
+                <th>Date & Time</th>
+              </tr>
+            </thead>
+
+            <tbody id="salesList">
+              <tr>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <button id="clearSalesBtn" type="button">Clear Sales History</button>
+
+        <h3>Record a Sale</h3>
+
+        <form id="salesForm">
+          <label for="saleProduct">Select Product:</label>
+          <select id="saleProduct" required>
+            <option value="">Choose a product</option>
+            <option value="apples">Apples</option>
+            <option value="bananas">Bananas</option>
+          </select>
+
+          <label for="quantitySold">Quantity Sold:</label>
+          <input
+            type="number"
+            id="quantitySold"
+            min="1"
+            step="1"
+            placeholder="Enter Quantity"
+            required
+          />
+
+          <button type="submit">Record Sale</button>
+        </form>
+      </section>
+
+      <!-- Stock Management Section -->
+      <section id="stock">
+        <h2>Stock Management</h2>
+        <p>Monitor and manage your product stock levels.</p>
+
+        <h3>Stock Overview</h3>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Current Stock</th>
+                <th>Stock Status</th>
+              </tr>
+            </thead>
+            <tbody id="stockList"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!--Stock Adjustment Section-->
+      <section id="stock-adjustment">
+        <h2>Stock Adjustment</h2>
+        <p>Manage incoming, damaged and corrected stock quantities.</p>
+
+        <h3>Adjust Stock</h3>
+
+        <form id="stockAdjustmentForm">
+          <label for="adjustmentProduct">Select Product:</label>
+          <select id="adjustmentProduct" required>
+            <option value="">Choose a product</option>
+          </select>
+
+          <label for="adjustmentType">Adjustment Type:</label>
+          <select id="adjustmentType" required>
+            <option value="">Choose adjustment type</option>
+            <option value="add">Add Stock</option>
+            <option value="remove">Remove Stock</option>
+            <option value="correct">Correct Stock</option>
+          </select>
+          <label for="adjustmentReason">Reason:</label>
+          <select id="adjustmentReason" required>
+            <option value="">Choose a reason</option>
+            <option value="New stock received">New stock received</option>
+            <option value="Damaged products">Damaged products</option>
+            <option value="Stock count correction">
+              Stock count correction
+            </option>
+            <option value="Other">Other</option>
+          </select>
+
+          <label for="adjustmentQuantity">Quantity:</label>
+          <input
+            type="number"
+            id="adjustmentQuantity"
+            min="0"
+            step="1"
+            placeholder="Enter quantity"
+            required
+          />
+          <p id="adjustmentQuantityError" class="input-error"></p>
+
+          <button type="submit">Update Stock</button>
+        </form>
+
+        <h3>Stock Adjustment History</h3>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Adjustment Type</th>
+                <th>Reason</th>
+                <th>Quantity</th>
+                <th>Date & Time</th>
+              </tr>
+            </thead>
+            <tbody id="adjustmentHistoryList"></tbody>
+          </table>
+        </div>
+        <button id="clearAdjustmentsBtn" type="button">
+          Clear Adjustment History
+        </button>
+      </section>
+    </main>
+
+    <!-- Edit Product Modal -->
+    <div id="editProductModal" class="custom-modal">
+      <div class="modal-content">
+        <h2>Edit Product</h2>
+        <p>Update your product information below.</p>
+
+        <form id="editProductForm">
+          <label for="editProductName">Product Name:</label>
+          <input type="text" id="editProductName" required />
+
+          <label for="editProductPrice">Price (R):</label>
+          <input
+            type="number"
+            id="editProductPrice"
+            min="0.01"
+            step="0.01"
+            required
+          />
+
+          <label for="editProductQuantity">Quantity:</label>
+          <input type="number" id="editProductQuantity" required />
+
+          <div class="modal-buttons">
+            <button type="button" id="cancelEditBtn">Cancel</button>
+            <button type="submit" id="saveEditBtn">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <!-- Delete Product Confirmation Modal -->
+    <div id="deleteProductModal" class="custom-modal">
+      <div class="modal-content">
+        <div class="modal-icon">⚠️</div>
+
+        <h2>Delete Product?</h2>
+
+        <p id="deleteProductMessage">
+          Are you sure you want to delete this product?
+        </p>
+
+        <div class="modal-buttons">
+          <button type="button" id="cancelDeleteBtn">Cancel</button>
+
+          <button type="button" id="confirmDeleteBtn">Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Restore Data Confirmation Modal -->
+    <div id="restoreDataModal" class="custom-modal">
+      <div class="modal-content">
+        <div class="modal-icon">⚠️</div>
+
+        <h2>Restore Backup?</h2>
+
+        <p>
+          Restoring this backup will replace your current StockMate data. Do you
+          want to continue?
+        </p>
+
+        <div class="modal-buttons">
+          <button type="button" id="cancelRestoreBtn">Cancel</button>
+
+          <button type="button" id="confirmRestoreBtn">Restore</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Clear All Data Confirmation Modal -->
+    <div id="clearAllDataModal" class="custom-modal">
+      <div class="modal-content">
+        <div class="modal-icon">⚠️</div>
+
+        <h2>Clear All Data?</h2>
+
+        <p>
+          Are you sure you want to delete all StockMate data? This action cannot
+          be undone.
+        </p>
+
+        <div class="modal-buttons">
+          <button type="button" id="cancelClearAllBtn">Cancel</button>
+
+          <button type="button" id="confirmClearAllBtn">Clear Data</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Backup Data Confirmation Modal -->
+    <div id="backupDataModal" class="custom-modal">
+      <div class="modal-content">
+        <div class="modal-icon">💾</div>
+
+        <h2>Create Backup?</h2>
+
+        <p>
+          This will download a backup of your StockMate data. Would you like to
+          continue?
+        </p>
+
+        <div class="modal-buttons">
+          <button type="button" id="cancelBackupBtn">Cancel</button>
+
+          <button type="button" id="confirmBackupBtn">Create Backup</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cannot Delete Product Warning Modal -->
+    <div id="cannotDeleteModal" class="custom-modal">
+      <div class="modal-content">
+        <div class="modal-icon">⚠️</div>
+
+        <h2>Cannot Delete Product</h2>
+
+        <p id="cannotDeleteMessage">
+          This product has existing sales records and cannot be deleted.
+        </p>
+
+        <div class="modal-buttons">
+          <button type="button" id="closeCannotDeleteBtn">Ok</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Clear Sales History Confirmation Modal -->
+    <div id="clearSalesModal" class="custom-modal">
+      <div class="modal-content">
+        <div class="modal-icon">⚠️</div>
+
+        <h2>Clear Sales History?</h2>
+
+        <p>
+          Are you sure you want to clear all sales history? This action cannot
+          be undone.
+        </p>
+
+        <div class="modal-buttons">
+          <button type="button" id="cancelClearSalesBtn">Cancel</button>
+
+          <button type="button" id="confirmClearSalesBtn">Clear History</button>
+        </div>
+      </div>
+    </div>
+    <!-- Clear Stock Adjustment History Modal -->
+    <div id="clearAdjustmentsModal" class="custom-modal">
+      <div class="modal-content">
+        <div class="modal-icon">⚠️</div>
+
+        <h2>Clear Adjustment History?</h2>
+
+        <p>
+          Are you sure you want to clear all stock adjustment history? This
+          action cannot be undone.
+        </p>
+
+        <div class="modal-buttons">
+          <button type="button" id="cancelClearAdjustmentsBtn">Cancel</button>
+
+          <button type="button" id="confirmClearAdjustmentsBtn">
+            Clear History
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- Insufficient Stock Modal -->
+    <div id="insufficientStockModal" class="custom-modal">
+      <div class="modal-content">
+        <h2>Insufficient Stock</h2>
+
+        <p>Not enough stock available!</p>
+
+        <button type="button" id="closeInsufficientStockBtn">OK</button>
+      </div>
+    </div>
+    <!-- Profile Modal -->
+    <div id="profileModal" class="custom-modal">
+      <div class="modal-content">
+        <h2>Business Profile</h2>
+
+        <form id="profileForm">
+          <label for="businessName">Business Name:</label>
+          <input
+            type="text"
+            id="businessName"
+            placeholder="Enter business name"
+            required
+          />
+
+          <label for="ownerName">Owner's Name:</label>
+          <input
+            type="text"
+            id="ownerName"
+            placeholder="Enter owner's name"
+            required
+          />
+
+          <label for="businessPhone">Contact Number:</label>
+          <input
+            type="tel"
+            id="businessPhone"
+            placeholder="Enter contact number"
+          />
+
+          <label for="businessEmail">Business Email:</label>
+          <input
+            type="email"
+            id="businessEmail"
+            placeholder="Enter business email"
+          />
+
+          <div class="modal-buttons">
+            <button type="submit">Save Profile</button>
+            <button type="button" id="cancelProfileBtn">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="custom-modal">
+      <div class="modal-content">
+        <h2>Settings</h2>
+
+        <div class="settings-options">
+          <div class="settings-item">
+            <h3>Inventory Settings</h3>
+            <p>Manage stock levels and low-stock alerts.</p>
+
+            <label for="lowStockThreshold"> Low Stock Threshold: </label>
+
+            <input type="number" id="lowStockThreshold" min="1" value="5" />
+            <small id="thresholdError" class="validation-error"></small>
+          </div>
+
+          <div class="settings-item">
+            <h3>Appearance</h3>
+            <p>Customise the application theme.</p>
+
+            <label for="themeSelect">Application Theme:</label>
+            <select id="themeSelect">
+              <option value="light">Light Mode</option>
+              <option value="dark">Dark Mode</option>
+            </select>
+          </div>
+
+          <div class="settings-item">
+            <h3>Notifications</h3>
+            <p>Manage application notifications.</p>
+            <label>
+              <input type="checkbox" id="lowStockNotifications" checked />
+              Enable notifications
+            </label>
+          </div>
+
+          <div class="settings-item">
+            <h3>Data Management</h3>
+            <p>Back up, restore and manage application data.</p>
+
+            <div class="data-management-buttons">
+              <button type="button" id="backupDataBtn">Back Up Data</button>
+
+              <button type="button" id="restoreDataBtn">Restore Data</button>
+
+              <button type="button" id="clearAllDataBtn">Clear All Data</button>
+            </div>
+
+            <input
+              type="file"
+              id="restoreDataInput"
+              accept=".json,application/json"
+              hidden
+            />
+          </div>
+        </div>
+
+        <div class="modal-buttons">
+          <button type="button" id="saveSettingsBtn">Save Settings</button>
+
+          <button type="button" id="closeSettingsBtn">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Application Footer -->
+    <footer>
+      <p>&copy; 2026 StockMate. All rights reserved.</p>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>
